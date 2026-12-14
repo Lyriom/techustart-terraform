@@ -48,10 +48,17 @@ url_servidor_web = "http://20.x.x.x"
 
 Abrir esa URL en el navegador (Apache tarda 1-2 minutos extra en instalarse después de que la VM arranca).
 
-Para cambiar región o tamaño sin tocar el código:
+Para cambiar región o tamaño sin tocar el código (por ejemplo, si Azure responde `SkuNotAvailable` o `AllocationFailed` porque no hay capacidad en `eastus`), crear un `terraform.tfvars` local (no se versiona):
+
+```hcl
+azure_region = "westus2"
+tamano_vm    = "Standard_B2ts_v2"
+```
+
+o pasar los valores en la línea de comandos:
 
 ```bash
-terraform apply -var="azure_region=eastus2" -var="tamano_vm=Standard_B2s"
+terraform apply -var="azure_region=westus2" -var="tamano_vm=Standard_B2ts_v2"
 ```
 
 Para eliminar todo y no generar costos:
