@@ -1,0 +1,30 @@
+# Carpeta de proveedores descargados (se regenera con terraform init)
+.terraform/
+
+# Estado de Terraform: contiene IPs, IDs y datos sensibles. Nunca al repo.
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Planes guardados y logs
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Valores locales de variables
+*.tfvars
+*.tfvars.json
+
+# Overrides locales
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Llaves SSH
+*.pem
+id_rsa*
+
+# OJO: .terraform.lock.hcl SÍ se sube. Es el que congela la versión exacta
+# del proveedor para que el código no se rompa con actualizaciones futuras.
